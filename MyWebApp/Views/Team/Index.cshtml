@@ -1,0 +1,21 @@
+﻿@model List<Team>
+@{
+    ViewData["Title"] = "Team Page";
+}
+
+<div class="card-group">
+    
+        
+    @foreach (Team team in Model) {
+    <div class="card">
+            <img src="@team.ImagePath" class="card-img-top" alt="...">
+        <div class="card-body">
+                <h5 class="card-title">@team.FullName</h5>
+                <p class="card-text">@team.Description</p>
+        </div>
+        <div class="card-footer">
+                <small class="text-muted">Разработка веб-приложений</small>
+        </div>
+		</div>
+    }
+</div>

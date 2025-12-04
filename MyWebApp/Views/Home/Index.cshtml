@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    @if (User.Identity.IsAuthenticated)
+    {
+        <h1 class="display-4">Welcome, @User.Identity.Name!</h1>
+        <form method="post" asp-action="Logout" asp-controller="Account" class="d-inline">
+                                            @* <span>Привет, @User.Identity.Name!</span> *@
+                                            <button type="submit" class="btn btn-link">Выйти</button>
+									    </form>
+		
+    } else
+    {
+
+        
+    }
+    <h1 class="display-4">Этот сайт может внезапно лагать, удивлять и делать вид, что он крутой.</h1>
+    <h1 class="display-4">Не обращайте внимания — он просто переживает переходный возраст.</h1>
+   
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>

@@ -1,0 +1,42 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@model MyWebApp.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = Localizer["Login"];   <!-- ИСПРАВЛЕНО: убрал лишний  -->
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+            <form asp-controller="Account" asp-action="Login" method="post">
+                <!-- Email -->
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>   <!-- 2 -->
+                    <div class="form-text">@Localizer["We'll never share your email with anyone else."]</div>
+                </div>
+
+                <!-- Пароль -->
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span> <!-- 2 -->
+                </div>
+
+                <!-- Запомнить меня -->
+                <div class="mb-3 form-check">
+                    <input asp-for="RememberMe" class="form-check-input" id="rememberMe" />
+                    <label asp-for="RememberMe" class="form-check-label" for="rememberMe"></label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    @Localizer["Login"]
+                </button>
+            </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
