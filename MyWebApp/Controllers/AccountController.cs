@@ -32,7 +32,7 @@ namespace MyWebApp.Controllers
         [HttpGet]
         public IActionResult Register() => View();
 
-        // РЕГИСТРАЦИЯ
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
@@ -71,7 +71,7 @@ namespace MyWebApp.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        // ВХОД
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
@@ -128,7 +128,7 @@ namespace MyWebApp.Controllers
             return View(model);
         }
 
-        // ВЫХОД
+       
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
@@ -144,7 +144,7 @@ namespace MyWebApp.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        // СМЕНА ЯЗЫКА
+     
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult SetLanguage(string culture, string returnUrl = "/")

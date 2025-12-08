@@ -132,7 +132,13 @@
   <data name="Register" xml:space="preserve">
     <value>Регистрация</value>
   </data>
+  <data name="Wellcome" xml:space="preserve">
+    <value>Добро пожаловать</value>
+  </data>
   <data name="Team" xml:space="preserve">
     <value>Команда</value>
+  </data>
+  <data name="View team" xml:space="preserve">
+    <value>Наша команда</value>
   </data>
 </root>

@@ -1,5 +1,69 @@
+wwwroot\assets\css\fontawesome-all.min.css
+wwwroot\assets\css\images\close.svg
+wwwroot\assets\css\main.css
+wwwroot\assets\css\noscript.css
+wwwroot\assets\js\breakpoints.min.js
+wwwroot\assets\js\browser.min.js
+wwwroot\assets\js\jquery.min.js
+wwwroot\assets\js\jquery.scrollex.min.js
+wwwroot\assets\js\main.js
+wwwroot\assets\js\util.js
+wwwroot\assets\sass\base\_page.scss
+wwwroot\assets\sass\base\_reset.scss
+wwwroot\assets\sass\base\_typography.scss
+wwwroot\assets\sass\components\_actions.scss
+wwwroot\assets\sass\components\_box.scss
+wwwroot\assets\sass\components\_button.scss
+wwwroot\assets\sass\components\_contact.scss
+wwwroot\assets\sass\components\_features.scss
+wwwroot\assets\sass\components\_form.scss
+wwwroot\assets\sass\components\_icon.scss
+wwwroot\assets\sass\components\_icons.scss
+wwwroot\assets\sass\components\_image.scss
+wwwroot\assets\sass\components\_list.scss
+wwwroot\assets\sass\components\_pagination.scss
+wwwroot\assets\sass\components\_row.scss
+wwwroot\assets\sass\components\_section.scss
+wwwroot\assets\sass\components\_table.scss
+wwwroot\assets\sass\layout\_banner.scss
+wwwroot\assets\sass\layout\_footer.scss
+wwwroot\assets\sass\layout\_header.scss
+wwwroot\assets\sass\layout\_menu.scss
+wwwroot\assets\sass\layout\_wrapper.scss
+wwwroot\assets\sass\libs\_breakpoints.scss
+wwwroot\assets\sass\libs\_functions.scss
+wwwroot\assets\sass\libs\_html-grid.scss
+wwwroot\assets\sass\libs\_mixins.scss
+wwwroot\assets\sass\libs\_vars.scss
+wwwroot\assets\sass\libs\_vendor.scss
+wwwroot\assets\sass\main.scss
+wwwroot\assets\sass\noscript.scss
+wwwroot\assets\webfonts\fa-brands-400.eot
+wwwroot\assets\webfonts\fa-brands-400.svg
+wwwroot\assets\webfonts\fa-brands-400.ttf
+wwwroot\assets\webfonts\fa-brands-400.woff
+wwwroot\assets\webfonts\fa-brands-400.woff2
+wwwroot\assets\webfonts\fa-regular-400.eot
+wwwroot\assets\webfonts\fa-regular-400.svg
+wwwroot\assets\webfonts\fa-regular-400.ttf
+wwwroot\assets\webfonts\fa-regular-400.woff
+wwwroot\assets\webfonts\fa-regular-400.woff2
+wwwroot\assets\webfonts\fa-solid-900.eot
+wwwroot\assets\webfonts\fa-solid-900.svg
+wwwroot\assets\webfonts\fa-solid-900.ttf
+wwwroot\assets\webfonts\fa-solid-900.woff
+wwwroot\assets\webfonts\fa-solid-900.woff2
 wwwroot\css\site.css
 wwwroot\favicon.ico
+wwwroot\images\bg.jpg
+wwwroot\images\pic01.jpg
+wwwroot\images\pic02.jpg
+wwwroot\images\pic03.jpg
+wwwroot\images\pic04.jpg
+wwwroot\images\pic05.jpg
+wwwroot\images\pic06.jpg
+wwwroot\images\pic07.jpg
+wwwroot\images\pic08.jpg
 wwwroot\img\team\2.jpg
 wwwroot\img\team\3.jpg
 wwwroot\img\team\olga.jpeg
@@ -64,6 +128,11 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
+wwwroot\новый дизайн\elements.html
+wwwroot\новый дизайн\generic.html
+wwwroot\новый дизайн\index.html
+wwwroot\новый дизайн\LICENSE.txt
+wwwroot\новый дизайн\README.txt
 C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\css\site.css
 C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\favicon.ico
 C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\js\site.js
@@ -126,3 +195,21 @@ C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\lib\jquery\dist\jquery.
 C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\lib\jquery\dist\jquery.slim.min.js
 C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\lib\jquery\dist\jquery.slim.min.map
 C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\lib\jquery\LICENSE.txt
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\css\fontawesome-all.min.css
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\css\images\close.svg
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\css\main.css
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\css\noscript.css
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\js\breakpoints.min.js
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\js\browser.min.js
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\js\jquery.min.js
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\js\jquery.scrollex.min.js
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\js\main.js
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\js\util.js
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\webfonts\fa-brands-400.svg
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\webfonts\fa-regular-400.svg
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\assets\webfonts\fa-solid-900.svg
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\новый дизайн\elements.html
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\новый дизайн\generic.html
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\новый дизайн\index.html
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\новый дизайн\LICENSE.txt
+C:\Users\SMETANKA\source\repos\MyWebApp\MyWebApp\wwwroot\новый дизайн\README.txt

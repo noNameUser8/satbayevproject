@@ -6,16 +6,16 @@ namespace MyWebApp.Controllers
 {
     public class TeamController : Controller
     {
-        private AppDbContext db;
+        private readonly AppDbContext _db;
+
         public TeamController(AppDbContext db)
         {
-            this.db = db;
+            _db = db;
         }
 
         public IActionResult Index()
         {
-            List<Team> teams = db.Teams.ToList();
-
+            var teams = _db.Teams.ToList();
             return View(teams);
         }
     }

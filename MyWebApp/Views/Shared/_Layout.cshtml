@@ -1,89 +1,197 @@
 ﻿@using Microsoft.AspNetCore.Mvc.Localization
 @using Microsoft.AspNetCore.Localization
+@* @model MyWebApp.Models.ContactForm *@
 @inject IViewLocalizer Localizer
 
-<!DOCTYPE html>
+<!DOCTYPE HTML>
 <html lang="@(Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.TwoLetterISOLanguageName ?? "en")">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - MyWebApp</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/MyWebApp.styles.css" asp-append-version="true" />
+	<title>Solid State by HTML5 UP</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	@* <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> *@
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">MyWebApp</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">@Localizer["Home"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Team" asp-action="Index">@Localizer["Team"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Publications" asp-action="Index">@Localizer["Publications"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Privacy">@Localizer["Privacy"]</a></li>
-                        @* <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">@Localizer["Login"]</a></li> *@
-                        @* <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">@Localizer["Register"]</a></li> *@
-                        
+<body class="is-preload">
 
-                        
-                                @if (User.Identity.IsAuthenticated)
-                                {
-            @*                     <li class="nav-item">
-                                
-                                       <a class="nav-link">
-                                           <form method="post" asp-action="Logout" asp-controller="Account" class="d-inline">
-                                            <span>Привет, @User.Identity.Name!</span>
-                                            <button type="submit" class="btn btn-link">Выйти</button>
-									    </form>
-								    </a>
-                                </li> *@
-							}
-                                else
-                                {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">@Localizer["Login"]</a></li>
-                                }
+	
+	<div id="page-wrapper">
 
-                        
+		<header id="header" class="alt">
+			<h1><a href="index.html">MyWebApp</a></h1>
+			<nav>
+				@* смена языка *@
+				<a>
+					<form asp-controller="Account" asp-action="SetLanguage" method="post" class="d-inline">
+						<select name="culture" onchange="this.form.submit()" class="form-select form-select-sm">
+							<option value="en-US" selected="@(Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name == "en-US")">English</option>
+							<option value="ru-RU" selected="@(Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name == "ru-RU")">Русский</option>
+							<option value="kk-KZ" selected="@(Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name == "kk-KZ")">Қазақша</option>
+						</select>
+						<input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+						@Html.AntiForgeryToken()
+					</form>
+				</a>
+				<a asp-controller="Home" asp-action="Index">@Localizer["Home"]</a>
+				<a asp-controller="Team" asp-action="Index">@Localizer["Team"]</a>
 
-                        <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА (самый простой и надёжный способ) -->
-                        <li class="nav-item">
-                            <form asp-controller="Home" asp-action="SetLanguage" method="post" class="d-inline">
-                                <select name="culture" onchange="this.form.submit()" class="form-select form-select-sm">
-                                    <option value="en-US" selected="@(Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name == "en-US")">English</option>
-                                    <option value="ru-RU" selected="@(Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name == "ru-RU")">Русский</option>
-                                    <option value="kk-KZ" selected="@(Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name == "kk-KZ")">Қазақша</option>
-                                </select>
-                                <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
-                            </form>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+				@* авторизация *@
 
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+				@if (User.Identity?.IsAuthenticated ?? false)
+				{
+					
+					<a><form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+						@Html.AntiForgeryToken()
+						<button type="submit" class="btn-link" style="background:none;border:none;padding:5px;cursor:pointer;">
+							@Localizer["Logout"]
+						</button>
+						</form>
+					</a>
+				}
+				else
+				{
+					<a href="#footer">@Localizer["Login"]</a>
+				}
+			</nav>
+		</header>
 
-    <footer class="border-top footer text-muted">
-        
-        <div class="container">
 
-			<b>Сайт для учебной практики 1 курс ИАиИТ</b> © 2025 - MyWebApp - <a asp-controller="Home" asp-action="Privacy">@Localizer["Privacy"]</a>
-        </div>
-    </footer>
+		<!-- Banner -->
+		<section id="banner">
+			<div class="inner">
+				@if (User.Identity.IsAuthenticated)
+				{
+					<h2 class="major">@Localizer["Wellcome"], @User.Identity.Name!</h2>
+					<form method="post" asp-action="Logout" asp-controller="Account" class="d-inline">
+						@* <span>Привет, @User.Identity.Name!</span>  *@
+						@* <button type="submit" class="btn btn-link">Выйти</button> *@
+					</form>
+				}
+				else
+				{
+					<h2 class="major">@Localizer["Wellcome"]!</h2>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+				}
+			</div>
+		</section>
+
+		
+
+
+		<section id="wrapper">
+
+			@RenderBody()
+			
+			</section>
+
+
+			
+
+		@* футер *@
+
+		<section id="footer">
+			<div class="inner">
+				@if (User.Identity?.IsAuthenticated ?? false)
+				{
+					<h2 class="major">Contact Form</h2>
+
+					@if (TempData["Success"] != null)
+					{
+						<div style="background:#d4edda; color:#155724; padding:15px; border-radius:8px; margin:20px 0;">
+							@TempData["Success"]
+						</div>
+					}
+
+					@if (TempData["Error"] != null)
+					{
+						<div style="background:#f8d7da; color:#721c24; padding:15px; border-radius:8px; margin:20px 0;">
+							@TempData["Error"]
+						</div>
+					}
+
+					<form asp-controller="Contact" asp-action="Send" method="post">
+						@Html.AntiForgeryToken()
+
+						<div class="fields">
+							<div class="field">
+								<label>Имя</label>
+								<input type="text" name="Name" required />
+							</div>
+
+							<div class="field">
+								<label>Email</label>
+								<input type="email" name="Email" required />
+							</div>
+
+							<div class="field">
+								<label>Сообщение</label>
+								<textarea name="Message" rows="5" required></textarea>
+							</div>
+						</div>
+
+						<ul class="actions">
+							<li><input type="submit" value="Отправить сообщение" class="primary" /></li>
+						</ul>
+					</form>
+
+					<ul class="copyright">
+						<li>&copy; Untitled Inc. All rights reserved.</li>
+						<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				}
+				else
+				{
+
+					@if (TempData["Error"] != null)
+					{
+						<div style="color:#e74c3c; background:rgba(231,76,60,0.1); padding:15px; border-radius:8px; margin:20px 0;">
+							@TempData["Error"]
+						</div>
+					}
+
+
+					<h2 class="major">Get in touch</h2>
+
+					<ul class="contact">
+						<li class="icon solid fa-home">
+							Untitled Inc<br />
+							1234 Somewhere Road Suite #2894<br />
+							Nashville, TN 00000-0000
+						</li>
+						<li class="icon solid fa-phone">(000) 000-0000</li>
+						<li class="icon solid fa-envelope"><a href="#">information@untitled.tld</a></li>
+						<li class="icon brands fa-twitter"><a href="#">twitter.com/untitled-tld</a></li>
+						<li class="icon brands fa-facebook-f"><a href="#">facebook.com/untitled-tld</a></li>
+						<li class="icon brands fa-instagram"><a href="#">instagram.com/untitled-tld</a></li>
+					</ul>
+
+					<ul class="copyright">
+						<li>&copy; Untitled Inc. All rights reserved.</li>
+						<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				}
+			</div>
+		</section>
+	</div>
+
+
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/jquery.scrollex.min.js"></script>
+	<script src="assets/js/browser.min.js"></script>
+	<script src="assets/js/breakpoints.min.js"></script>
+	<script src="assets/js/util.js"></script>
+	<script src="assets/js/main.js"></script>
+	@await RenderSectionAsync("Scripts", required: false)
+	
+	<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+	<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+	
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	@section Scripts {
+		<partial name="_ValidationScriptsPartial" />
+	}
+
 </body>
 </html>

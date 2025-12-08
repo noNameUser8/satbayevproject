@@ -132,7 +132,13 @@
   <data name="Register" xml:space="preserve">
     <value>Register</value>
   </data>
+  <data name="Wellcome" xml:space="preserve">
+    <value>Wellcome</value>
+  </data>
   <data name="Team" xml:space="preserve">
     <value>Team</value>
+  </data>
+  <data name="View team" xml:space="preserve">
+    <value>View team</value>
   </data>
 </root>

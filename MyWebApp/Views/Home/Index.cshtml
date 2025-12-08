@@ -1,23 +1,64 @@
-﻿@{
+﻿
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@model MyWebApp.Models.LoginViewModel
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    @if (User.Identity.IsAuthenticated)
-    {
-        <h1 class="display-4">Welcome, @User.Identity.Name!</h1>
-        <form method="post" asp-action="Logout" asp-controller="Account" class="d-inline">
-                                            @* <span>Привет, @User.Identity.Name!</span> *@
-                                            <button type="submit" class="btn btn-link">Выйти</button>
-									    </form>
-		
-    } else
-    {
 
-        
+<section id="one" class="wrapper spotlight style1">
+    <div class="inner">
+        <a href="#" class="image"><img src="images/pic01.jpg" alt="" /></a>
+        <div class="content">
+            <p>Этот сайт может внезапно лагать, удивлять и делать вид, что он крутой.</p>
+            <p>Не обращайте внимания — он просто переживает переходный возраст.</p>
+            <a class="button primary"  style="border:solid 0.5px white;
+                                                padding: 5px" asp-controller="Team" asp-action="Index">@Localizer["View team"]</a>
+        </div>
+    </div>
+</section>
+
+
+@if (!User.Identity.IsAuthenticated)
+{
+    if (Model != null)  // ← защита от null
+    {
+        <section class="wrapper spotlight style1" id="footer">
+            <div class="inner">
+                <h2 class="major">@Localizer["Login"]</h2>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="fields">
+                        <div class="field">
+                            <label asp-for="Email"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="Password"></label>
+                            <input asp-for="Password" class="form-control" type="password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <ul class="actions">
+                        <li>
+                            <button type="submit" class="primary" style="border: solid 0.5px white">@Localizer["Login"]</button>
+                        </li>
+                    </ul>
+                </form>
+            </div>
+        </section>
     }
-    <h1 class="display-4">Этот сайт может внезапно лагать, удивлять и делать вид, что он крутой.</h1>
-    <h1 class="display-4">Не обращайте внимания — он просто переживает переходный возраст.</h1>
-   
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+}
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

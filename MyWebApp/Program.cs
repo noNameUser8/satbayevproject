@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using Hotel.ATR.Web.First.Models;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
@@ -13,7 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews(options =>
 {
-    options.Filters.Add<BlockYandexBrowserAttribute>();
+    //options.Filters.Add<BlockYandexBrowserAttribute>();
 });
 
 Log.Logger = new LoggerConfiguration()
@@ -44,29 +43,13 @@ builder.Services.Configure<RequestLocalizationOptions>(opts =>
     opts.SupportedUICultures = supportedCultures;
 });
 
-//настройка посредника для подключения к БазеДанных
-string conn = builder.Configuration.GetConnectionString("DefaultConnection");
-
-builder.Services.AddDbContext<AppIdentityDbContext>(options =>
-options.UseSqlServer(conn));
 
 
-string conn2 = builder.Configuration.GetConnectionString("BaseConnection");
-builder.Services.AddDbContext<AppDbContext>(options =>
-options.UseSqlServer(conn2));
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string not found.");
 
-//builder.Services.AddDbContext<AppDbContext>(options =>
-//    options.UseSqlServer(builder.Configuration.GetConnectionString("BaseConnection")));
-
-
-//настройка Identity для работы с 1- класслм AppUser 2- выбор посредника для работы с БД
-//builder.Services
-//    .AddIdentity<AppUser, IdentityRole>()
-//    .AddEntityFrameworkStores<AppIdentityDbContext>()
-//    .AddDefaultTokenProviders();
-
-//builder.Services.ConfigureApplicationCookie(opts => opts.LoginPath = "/Account/Login");
-
+builder.Services.AddDbContext<MyWebApp.Models.AppDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -74,22 +57,26 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.LoginPath = "/Account/Login";
         options.LogoutPath = "/Account/Logout";
         options.ExpireTimeSpan = TimeSpan.FromDays(30);
-        options.Cookie.SecurePolicy = CookieSecurePolicy.None;  // для http://localhost
-        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.SlidingExpiration = true;
+        options.AccessDeniedPath = "/Account/AccessDenied";
     });
 
-//приложение
+builder.Services.AddAuthorization();
+
+
+
+
 var app = builder.Build();
 
- //Middleware 
+  
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
-app.UseAuthentication();   // ← обязательно до UseAuthorization!
+app.UseAuthentication();   
 app.UseAuthorization();
 
-app.UseRequestLocalization();  // ← локализация
+app.UseRequestLocalization();  
 
 app.MapControllerRoute(
     name: "default",

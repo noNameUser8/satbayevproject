@@ -27,6 +27,9 @@
   </ItemGroup> 
 
   <ItemGroup>
+    <EmbeddedResource Update="Resources\Views.Home.Index.ru.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="Resources\Views.Account.Register.ru.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -37,6 +40,10 @@
 
   <ItemGroup>
     <None Include="wwwroot\img\team\olga.jpeg" />
+  </ItemGroup> 
+
+  <ItemGroup>
+    <Folder Include="wwwroot\новый дизайн\" />
   </ItemGroup>
 
 </Project>
